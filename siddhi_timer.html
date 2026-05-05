@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Time Left to Meet Siddhi 💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose:    #e91e8c;
+    --rose-lt: #ff6bb5;
+    --rose-dk: #ad1457;
+    --blush:   #fce4ec;
+    --petal:   #f8bbd9;
+    --cream:   #fff9fb;
+    --text:    #7b1a4b;
+  }
+
+  html, body {
+    height: 100%;
+    width: 100%;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ── starfield / sparkle bg ── */
+  .bg-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  /* soft radial glow */
+  .bg-canvas::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 50%, #ffe0ee 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 20% 20%, #ffd6ea 0%, transparent 60%),
+      radial-gradient(ellipse 40% 30% at 80% 80%, #ffd6ea 0%, transparent 60%);
+  }
+
+  /* floating petals */
+  .petal-layer { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+
+  .fp {
+    position: absolute;
+    bottom: -60px;
+    font-size: 22px;
+    opacity: 0;
+    animation: floatPetal linear infinite;
+    will-change: transform, opacity;
+  }
+
+  @keyframes floatPetal {
+    0%   { transform: translateY(0) rotate(0deg) scale(0.8);  opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.5; }
+    100% { transform: translateY(-110vh) rotate(720deg) scale(1.1); opacity: 0; }
+  }
+
+  /* ── card ── */
+  .card {
+    position: relative;
+    z-index: 10;
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1.5px solid rgba(244,143,177,0.45);
+    border-radius: 36px;
+    padding: 52px 52px 44px;
+    max-width: 560px;
+    width: 92%;
+    text-align: center;
+    box-shadow:
+      0 8px 48px rgba(233,30,140,0.10),
+      0 2px 8px rgba(233,30,140,0.07),
+      inset 0 1px 0 rgba(255,255,255,0.9);
+    animation: cardIn 0.7s cubic-bezier(.22,1,.36,1) both;
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.96); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* decorative corner petals */
+  .card::before, .card::after {
+    content: '🌸';
+    position: absolute;
+    font-size: 28px;
+    opacity: 0.5;
+  }
+  .card::before { top: 18px; left: 22px; transform: rotate(-20deg); }
+  .card::after  { top: 18px; right: 22px; transform: rotate(20deg); }
+
+  /* ── header ── */
+  .heart-icon {
+    font-size: 52px;
+    display: block;
+    margin-bottom: 10px;
+    animation: heartbeat 1.5s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px rgba(233,30,140,0.35));
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14%  { transform: scale(1.22); }
+    28%  { transform: scale(1); }
+    42%  { transform: scale(1.14); }
+    70%  { transform: scale(1); }
+  }
+
+  .main-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 32px;
+    color: var(--rose-dk);
+    line-height: 1.2;
+    margin-bottom: 6px;
+    text-shadow: 0 1px 12px rgba(233,30,140,0.15);
+  }
+
+  .event-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--blush);
+    border: 1px solid var(--petal);
+    border-radius: 40px;
+    padding: 5px 18px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--rose-dk);
+    letter-spacing: 0.4px;
+    margin-bottom: 36px;
+    margin-top: 4px;
+  }
+
+  /* ── timer blocks ── */
+  .blocks {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+
+  .block {
+    background: linear-gradient(145deg, #fff0f7, #fce4ec);
+    border: 1.5px solid rgba(244,143,177,0.55);
+    border-radius: 20px;
+    padding: 18px 20px 14px;
+    min-width: 88px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .block:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(233,30,140,0.15);
+  }
+
+  .block::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #f48fb1, #e91e8c, #f48fb1);
+    border-radius: 20px 20px 0 0;
+  }
+
+  .block .num {
+    display: block;
+    font-size: 46px;
+    font-weight: 900;
+    color: var(--rose);
+    line-height: 1;
+    letter-spacing: -1px;
+    font-variant-numeric: tabular-nums;
+    transition: transform 0.15s;
+  }
+
+  .block.tick .num {
+    animation: numPop 0.2s ease;
+  }
+
+  @keyframes numPop {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.18); color: var(--rose-dk); }
+    100% { transform: scale(1); }
+  }
+
+  .block .lbl {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--rose-dk);
+    opacity: 0.6;
+    margin-top: 6px;
+  }
+
+  .colon {
+    font-size: 38px;
+    font-weight: 900;
+    color: var(--rose-lt);
+    margin-bottom: 14px;
+    animation: blink 1s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.3; }
+  }
+
+  /* ── footer msg ── */
+  .footer-msg {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--rose-dk);
+    opacity: 0.65;
+    letter-spacing: 0.3px;
+  }
+
+  .footer-msg span { opacity: 1; }
+
+  /* ── done state ── */
+  .done-card {
+    display: none;
+  }
+
+  .done-card.active {
+    display: block;
+  }
+
+  .done-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 38px;
+    color: var(--rose-dk);
+    animation: heartbeat 1.2s ease-in-out infinite;
+    line-height: 1.4;
+  }
+
+  /* ── responsive ── */
+  @media (max-width: 480px) {
+    .card { padding: 40px 24px 36px; border-radius: 28px; }
+    .block { min-width: 70px; padding: 14px 14px 11px; }
+    .block .num { font-size: 36px; }
+    .main-title { font-size: 26px; }
+    .colon { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- background -->
+<div class="bg-canvas"></div>
+<div class="petal-layer" id="petals"></div>
+
+<!-- main card -->
+<div class="card" id="mainCard">
+  <span class="heart-icon">💗</span>
+  <h1 class="main-title">Time left to meet Siddhi</h1>
+  <div class="event-badge">🌸 21 August 2025 &nbsp;·&nbsp; 10:30 PM IST 🌸</div>
+
+  <div class="blocks" id="blocks">
+    <div class="block" id="bD"><span class="num" id="d">--</span><span class="lbl">Days</span></div>
+    <div class="colon">:</div>
+    <div class="block" id="bH"><span class="num" id="h">--</span><span class="lbl">Hours</span></div>
+    <div class="colon">:</div>
+    <div class="block" id="bM"><span class="num" id="m">--</span><span class="lbl">Mins</span></div>
+    <div class="colon">:</div>
+    <div class="block" id="bS"><span class="num" id="s">--</span><span class="lbl">Secs</span></div>
+  </div>
+
+  <div class="footer-msg" id="footerMsg">
+    Every second brings you closer 💕
+  </div>
+
+  <div class="done-card" id="doneCard">
+    <div class="done-text">💗 It's time!<br>Go meet Siddhi! 💗</div>
+  </div>
+</div>
+
+<script>
+  /* ── floating petals ── */
+  const emos = ['🌸','💕','🌺','✨','💖','🌷','💫','🩷','🌼','💓'];
+  const layer = document.getElementById('petals');
+  for (let i = 0; i < 18; i++) {
+    const s = document.createElement('span');
+    s.className = 'fp';
+    s.textContent = emos[i % emos.length];
+    s.style.left = (Math.random() * 98) + '%';
+    s.style.fontSize = (14 + Math.random() * 14) + 'px';
+    const dur = 9 + Math.random() * 12;
+    s.style.animationDuration = dur + 's';
+    s.style.animationDelay   = (Math.random() * dur) + 's';
+    layer.appendChild(s);
+  }
+
+  /* ── countdown ── */
+  // Target: 21 Aug 2025 22:30 IST (UTC+5:30)
+  const TARGET_MS = new Date('2025-08-21T17:00:00Z').getTime(); // 22:30 IST = 17:00 UTC
+
+  const elD = document.getElementById('d');
+  const elH = document.getElementById('h');
+  const elM = document.getElementById('m');
+  const elS = document.getElementById('s');
+  const bD  = document.getElementById('bD');
+  const bH  = document.getElementById('bH');
+  const bM  = document.getElementById('bM');
+  const bS  = document.getElementById('bS');
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function triggerPop(block, el, newVal) {
+    if (el.textContent !== newVal) {
+      el.textContent = newVal;
+      block.classList.remove('tick');
+      void block.offsetWidth; // reflow
+      block.classList.add('tick');
+    }
+  }
+
+  function tick() {
+    const now  = Date.now();
+    const diff = TARGET_MS - now;
+
+    if (diff <= 0) {
+      document.getElementById('blocks').style.display    = 'none';
+      document.getElementById('footerMsg').style.display = 'none';
+      document.getElementById('doneCard').classList.add('active');
+      return;
+    }
+
+    const days  = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins  = Math.floor((diff % 3600000) / 60000);
+    const secs  = Math.floor((diff % 60000) / 1000);
+
+    triggerPop(bD, elD, pad(days));
+    triggerPop(bH, elH, pad(hours));
+    triggerPop(bM, elM, pad(mins));
+    triggerPop(bS, elS, pad(secs));
+  }
+
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>
